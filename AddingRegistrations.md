@@ -14,7 +14,7 @@ As an alternative, you may create your registrations yourself from instances whi
 
 ## Options common to all registrations
 ### Service type
-The service type is mandatory for all registrations.  This corresponds to the `As` method on the registration builder, or in some registration methods it is simply a method parameter.  The service type indicates the type which invokes this registration when a resolution is performed.
+The service type is mandatory for all registrations.  This corresponds to the `.As<T>()` method on the registration builder, or in some registration methods it is simply a method parameter.  The service type indicates the type which invokes this registration when a resolution is performed.
 
 ```csharp
 // Some types
@@ -37,7 +37,7 @@ var myService = container.Resolve<IMyService>();
 When using the builder, _the service type must be chosen first_, before any of the other options.  If you wish to register a component using its own type as the service type, then use the `.AsOwnType()` method upon the builder.
 
 ### Registration name
-This corresponds to the `WithName(string name)` method on a registration builder (exposed via the registration helper).  By default registrations do not have a name but where they are named, it allows multiple registrations for the same [service type](AddingRegistrations#servicetype) to coexist within the container.
+This corresponds to the `.WithName(string name)` method on a registration builder (exposed via the registration helper).  By default registrations do not have a name but where they are named, it allows multiple registrations for the same [service type](AddingRegistrations#servicetype) to coexist within the container.
 
 The `Resolve` method includes overloads which take a `string name` parameter.  Where a name is provided, if it matches a named registration then the named registration is used in favour of an unnamed registration.
 
@@ -51,7 +51,7 @@ If a name is provided to the `Resolve` method and it does not match any named re
 [the corresponding option]: MicroDiConfiguration#resolveunregisteredtypes
 
 ### Cacheable
-This indicates whether or not instances created by this registration may be cached, corresponding to the `Cacheable` and `NotCacheable` methods on the builder.  Caching (in this context) means that subsequent resolutions using the same registration will return the same object instance and will not create a new object.  Set this to **false** if you wish a new object to be created every time for this registration.
+This indicates whether or not instances created by this registration may be cached, corresponding to the `.Cacheable()` and `.NotCacheable()` methods on the builder.  Caching (in this context) means that subsequent resolutions using the same registration will return the same object instance and will not create a new object.  Set this to **false** if you wish a new object to be created every time for this registration.
 
 Please note that this functionality is also controlled via [a caching option on the container itself]; if that is set to **false** then no caching will occur regardless of this per-registration setting.  Also note that **[Instance registrations]** cannot have this set to false.
 
@@ -61,9 +61,9 @@ Please note that this functionality is also controlled via [a caching option on 
 ### Dispose with container
 After a container creates an object instance, assuming that [the cache is enabled] and that the registration is [cacheable](RegisteringServices#cacheable), then that instance is eligible for automatic disposal when the container which created it is disposed.
 
-If this setting is **true** then the object instance will be disposed once its associated container is disposed; if **false** then it will not be disposed, even if it were eligible.  Note that a registration may not have this set to true, if their cacheable setting is false.
+If this setting is **true** then the object instance will be disposed once its associated container is disposed; if **false** then it will not be disposed, even if it were eligible.  Note that a registration may not have this set to true, if their cacheable setting is false.  This setting corresponds to the `.DisposeWithContainer()` and `.DoNotDisposeWithContainer()` methods on the registration builder.
 
-Please note that the default for this setting is dependant upon the registration type.  In short, if the container does not create the instance then it will not automatically dispose it.
+Please note that the default for this setting is dependant upon the registration type.  In short, if the container does not create the instance then by default it will not automatically dispose it.
 * [Type registrations](AddingRegistrations#typeregistrations) default to **true**
 * [Factory registrations](AddingRegistrations#factoryregistrations) default to **true**
 * [Instance registrations](AddingRegistrations#instanceregistrations) default to **false**
