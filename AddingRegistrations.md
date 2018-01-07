@@ -50,13 +50,19 @@ If a name is provided to the `Resolve` method and it does not match any named re
 
 [the corresponding option]: MicroDiConfiguration#resolveunregisteredtypes
 
+Default: **null** (an unnamed registration)
+
 ### Cacheable
 This indicates whether or not instances created by this registration may be cached, corresponding to the `.Cacheable()` and `.NotCacheable()` methods on the builder.  Caching (in this context) means that subsequent resolutions using the same registration will return the same object instance and will not create a new object.  Set this to **false** if you wish a new object to be created every time for this registration.
 
-Please note that this functionality is also controlled via [a caching option on the container itself]; if that is set to **false** then no caching will occur regardless of this per-registration setting.  Also note that **[Instance registrations]** cannot have this set to false.
+Please note that this functionality is also controlled via [a caching option on the container itself]; if that is set to **false** then no caching will occur regardless of this per-registration setting.
 
 [a caching option on the container itself]: MicroDiConfiguration#useinstancecache
 [Instance registrations]: AddingRegistrations#instanceregistrations
+
+Default: **true**
+
+Also note that this _cannot be set to false_ for **[Instance registrations]**.
 
 ### Dispose with container
 After a container creates an object instance, assuming that [the cache is enabled] and that the registration is [cacheable](RegisteringServices#cacheable), then that instance is eligible for automatic disposal when the container which created it is disposed.
