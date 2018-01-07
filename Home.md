@@ -3,7 +3,7 @@ MicroDi is a small and extensible [dependency injection container], also sometim
 [dependency injection container]: https://en.wikipedia.org/wiki/Dependency_injection
 [a niche between 'large' DI containers and no DI at all]: WhoMightUseMicroDi
 
-## Getting a MicroDi container
+## Creating the container
 The first step in making use of MicroDi is to get an `IContainer` instance.  From here you may register the services you wish to include in dependency injection and begin resolving services.
 
 The recommended way to do this is to use a container builder - available via the static method `Container.CreateBuilder()`.  At this point you may use this builder to [set MicroDi's configuration options].  These options influence how the container will function and may enable/disable a number of items of functionality.  Once the options are configured you may call `.Create()` to get the container itself.
