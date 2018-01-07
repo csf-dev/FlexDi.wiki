@@ -29,9 +29,10 @@ The last thing to do with the container is to resolve your services. This is per
 var myService = container.Resolve<IMyService>();
 ```
 
-Best practice in dependency injection is to allow the container to resolve your services _recursively_.  That is - avoid needing to resolve `IContainer` or `IResolvesServices` within the constructors of your services, simply list the types you depend upon as constructor parameters and allow MicroDi to resolve them too.  Reliance on resolving the container leads you down the path of using the [service locator anti-pattern].  Ideally you only call the resolve method once, from your application startup.
+Other overloads of `.Resolve` also allow you to resolve a specific [named instance] of a service.  Finally, you may also want to read about some [dependency injection best practices].
 
-[service locator anti-pattern]: https://en.wikipedia.org/wiki/Service_locator_pattern
+[named instance]: AddingRegistrations#registrationname
+[dependency injection best practices]: ResolutionBestPractice
 
 ## MicroDi is based on BoDi
 MicroDi began its life as a fork of another lightweight DI container, named [BoDi]. BoDi was originally created for the [SpecFlow] project.
