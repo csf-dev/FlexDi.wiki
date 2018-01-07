@@ -1,6 +1,7 @@
 MicroDi is highly configurable, many of its features may be enabled or disabled when the `IContainer` instance is created.  The recommended way to create a container is via a container builder.
 
-## Using a container builder
+## Creating a container
+### Using a container builder
 You would use a container builder like so.
 
 ```csharp
@@ -11,11 +12,11 @@ var container = Container.CreateBuilder()
     .Build();
 ```
 
-## Using `new Container()`
+### Using `new Container()`
 Although it is the recommended way to create a container, you do not need to use a builder.  You may use the `Container` class' public constructor.  This accepts many parameters, including an instance of `ContainerOptions`.  This parameter controls most of the options which would be set up by the builder.
 
-## Available options
-Each option is listed by the name of the **builder** method which sets them.  The majority of these methods also has a 'do not' counterpart method on the builder, which would set the option to false.  Except where noted, each of these builder methods corresponds directly to a near-identically-named option upon the `ContainerOptions` class.
+## Options available via the builder
+Each option is listed by the name of the **builder** method which sets them.  The majority of these methods also has a 'do not' counterpart method which sets the option to false.  Except where noted, each of these builder methods corresponds directly to a near-identically-named option upon the `ContainerOptions` class.
 
 ### UseNonPublicConstructors
 When this option is set to `false`, when the container is resolving **Type** registrations it will only consider `public` constructors upon the class to be instantiated.  When it is set to `true` then the container will consider any non-static constructor, regardless of its protection level.
@@ -28,7 +29,7 @@ When this option is set to `false`, when the container attempts to resolve a typ
 This is possible only if:
 * The type to be resolved is a non-abstract class
 * It has a constructor 'visible' to the resolver
-  * See the [`UseNonPublicConstructors`](#UseNonPublicConstructors) option if you wish to use non-public constructors
+  * See the [`UseNonPublicConstructors`](#usenonpublicconstructors) option if you wish to use non-public constructors
 
 If both criteria above are satisfied then a **Type** registration will be immediately created for the class (during resolution) and resolution will continue as normal.
 
@@ -41,7 +42,7 @@ This may be further overridden by the [`Cacheable` setting] within individual re
 
 Default: **true**
 
-[`Cacheable` setting]: RegisteringServices#Cacheable
+[`Cacheable` setting]: RegisteringServices#cacheable
 
 ### SelfRegisterAResolver
 When this option is set to `true`, the container will automatically create an instance registration for the service `CSF.MicroDi.IResolvesServices`, using an object which resolves from that same container.  When the option is set to `false` then no such registration will be created.
@@ -70,7 +71,7 @@ In each case, this will resolve a dictionary whose values are all of the availab
 
 When this option is set to `false`, this functionality is not available.
 
-[the names under which each instance was registered]: RegisteringServices#Name
+[the names under which each instance was registered]: RegisteringServices#name
 
 Default: **false**
 

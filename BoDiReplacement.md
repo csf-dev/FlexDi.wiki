@@ -1,4 +1,4 @@
-MicroDi publishes a ['BoDi compatibility' NugGet package]. The package provides a `BoDi.dll` assembly, including the following types which you would expect to find in the original BoDi assembly. These types expose the same public API as their counterparts in the original BoDi, allowing it to be used as a **drop-in replacement** for the original BoDi.
+MicroDi publishes a ['BoDi compatibility' NugGet package]. The package provides a `BoDi.dll` assembly, including the following types which you would expect to find in the original BoDi assembly. These types expose the same public API as their counterparts in the original BoDi, allowing it to be used as a **drop-in replacement**.
 
 * `BoDi.ObjectContainerException`
 * `BoDi.IObjectContainer`
@@ -48,9 +48,9 @@ The human-readable messages associated with `BoDi.ObjectContainerException` rais
 This is not considered a breaking change; no client code should rely upon the exception message.
 
 ### Bugfix: Circular dependencies are detected in dynamic resolution scenarios
-In scenarios like the one shown in the integration test [BoDi.Tests.RegisterFactoryDelegateTests.ShouldThrowExceptionForDynamicCircuarDepenencies], the original BoDi would raise `StackOverflowException` instead of detecting the circular dependency and raising an object container exception.
+In scenarios like the one shown in the integration test [ShouldThrowExceptionForDynamicCircuarDepenencies], the original BoDi would raise `StackOverflowException` instead of detecting the circular dependency and raising an object container exception.
 
-This was resolved as [issue #7], so that a container exception is thrown indicating the circular dependency. This is not considered a breaking change as it is current a 'crash' bug in BoDi,  It is implausible to think that any code depends upon the crash occuring.
+This was resolved as [issue #7], so that a container exception is thrown indicating the circular dependency. This is not considered a breaking change as it is currently a 'crash' bug in BoDi,  It is implausible to think that any code depends upon the crash occuring.
 
-[BoDi.Tests.RegisterFactoryDelegateTests.ShouldThrowExceptionForDynamicCircuarDepenencies]: https://github.com/csf-dev/MicroDi/blob/master/CSF.MicroDi.BoDiCompatibility.IntegrationTests/RegisterFactoryDelegateTests.cs
+[ShouldThrowExceptionForDynamicCircuarDepenencies]: https://github.com/csf-dev/MicroDi/blob/master/CSF.MicroDi.BoDiCompatibility.IntegrationTests/RegisterFactoryDelegateTests.cs
 [issue #7]: https://github.com/csf-dev/MicroDi/issues/7
