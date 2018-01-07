@@ -69,7 +69,7 @@ After a container creates an object instance, assuming that [the cache is enable
 
 If this setting is **true** then the object instance will be disposed once its associated container is disposed; if **false** then it will not be disposed, even if it were eligible.  Note that a registration may not have this set to true, if their cacheable setting is false.  This setting corresponds to the `.DisposeWithContainer()` and `.DoNotDisposeWithContainer()` methods on the registration builder.
 
-Please note that the default for this setting is dependant upon the registration type.  In short, if the container does not create the instance then by default it will not automatically dispose it.
+The default value for this setting is dependant upon the registration type.  In short, if the container does not create the instance then by default it will not automatically dispose it.
 * [Type registrations](AddingRegistrations#typeregistrations) default to **true**
 * [Factory registrations](AddingRegistrations#factoryregistrations) default to **true**
 * [Instance registrations](AddingRegistrations#instanceregistrations) default to **false**
