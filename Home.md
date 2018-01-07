@@ -22,7 +22,18 @@ container.AddRegistrations(helper => {
 [the corresponding option]: MicroDiConfiguration#resolveunregisteredtypes
 [the registrations wiki page]: AddingRegistrations
 
-## Based on BoDi
+## Resolving components
+The last thing to do with the container is to resolve your services. This is performed via the overloads of the `.Resolve()` method on the container itself (of any object which implements `IResolvesServices`).
+
+```csharp
+var myService = container.Resolve<IMyService>();
+```
+
+Best practice in dependency injection is to allow the container to resolve your services _recursively_.  That is - avoid needing to resolve `IContainer` or `IResolvesServices` within the constructors of your services, simply list the types you depend upon as constructor parameters and allow MicroDi to resolve them too.  Reliance on resolving the container leads you down the path of using the **[service locator anti-pattern]**.  Ideally you only call the resolve method once, from your application startup.
+
+[service locator anti-pattern]: https://en.wikipedia.org/wiki/Service_locator_pattern
+
+## MicroDi is based on BoDi
 MicroDi began its life as a fork of another lightweight DI container, named [BoDi]. BoDi was originally created for the [SpecFlow] project.
 
 It is possible, via a ['compatibility' NuGet package], to use MicroDi as [a drop-in replacement for BoDi]. 
