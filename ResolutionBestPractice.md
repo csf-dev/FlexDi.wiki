@@ -56,5 +56,5 @@ Avoid resolving each individual service from the container and then stitching th
 In that second scenario (in which your service requires dynamic dependencies) you should consider a [factory registration]; this allows you to at least keep that logic for dependency selection within your registration (and thus DI) code, instead of spreading dependencies upon MicroDI into your application.
 
 [service locator anti-pattern]: https://en.wikipedia.org/wiki/Service_locator_pattern
-[factory registration]: AddingRegistrations#factoryregistrations
+[factory registration]: AddingRegistrations#factory-registrations
 
