@@ -39,9 +39,9 @@ At present this is not supported, although [issue #23] exists to re-evaluate thi
 ### Inner exceptions will be populated with MicroDi exceptions
 The MicroDi BoDi adapter raises exceptions for all of the same reasons as the original BoDi object container. When exceptions are raised they will be of the BoDi exception type `BoDi.ObjectContainerException`.
 
-The minor difference you may observe is that these exceptions will carry the MicroDi exceptions which caused them as inner exceptions. This the stack traces and exception contents will differ from the original MicroDi.
+The minor difference you may observe is that these exceptions will carry the MicroDi exceptions which caused them as inner exceptions. The 'shape' of the stack traces will also differ from the original MicroDi.
 
-This is not considered a breaking change; no client code should rely upon the inner exception structure.
+This is not considered a breaking change; no client code should rely upon the inner exception or stack traces of non-public methods.
 
 ### Exception messages may differ
 The human-readable messages associated with `BoDi.ObjectContainerException` raised by the MicroDi BoDi adapter may differ from those which the original BoDi raises. In general though, exception messages are the same or closely similar to the original BoDi exceptions.
@@ -51,7 +51,7 @@ This is not considered a breaking change; no client code should rely upon the ex
 ### Bugfix: Circular dependencies are detected in dynamic resolution scenarios
 In scenarios like the one shown in the integration test [ShouldThrowExceptionForDynamicCircuarDepenencies], the original BoDi would raise `StackOverflowException` instead of detecting the circular dependency and raising an object container exception.
 
-This was resolved as [issue #7], so that a container exception is thrown indicating the circular dependency. This is not considered a breaking change as it is currently a 'crash' bug in BoDi,  It is implausible to think that any code depends upon the crash occuring.
+This was resolved as [issue #7], so that a container exception is thrown indicating the circular dependency. This is not considered a breaking change.  It is implausible to think that any code depends upon a stack overflow.
 
 [ShouldThrowExceptionForDynamicCircuarDepenencies]: https://github.com/csf-dev/MicroDi/blob/master/CSF.MicroDi.BoDiCompatibility.IntegrationTests/RegisterFactoryDelegateTests.cs
 [issue #7]: https://github.com/csf-dev/MicroDi/issues/7
