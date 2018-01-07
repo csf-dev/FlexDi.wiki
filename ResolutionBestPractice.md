@@ -39,7 +39,7 @@ container.AddRegistrations(helper => {
 var myTopLevel = container.Resolve<ITopLevelService>();
 ```
 
-In this example, because the constructor of `MyTopLevelService` declares dependency upon `IDependencyOne` and `IDependencyTwo` by including them as parameters in its constructor.  MicroDi will detect this and resolve instances of those dependencies in order to fulfil the resolution of the top-level service.  When resolving `IDependencyOne`, it will use the class `DependencyOne`, which itself declares a dependency upon `INestedDependency`.  This nested dependency will also be resolved automatically in order to satisfy `DependencyOne`.
+In this example the constructor of `MyTopLevelService` declares dependency upon `IDependencyOne` and `IDependencyTwo` by including them as parameters in its constructor.  MicroDi will detect this and resolve instances of those dependencies in order to fulfil the resolution of the top-level service.  When resolving `IDependencyOne`, it will use the class `DependencyOne`, which itself declares a dependency upon `INestedDependency`.  This nested dependency will also be resolved automatically in order to satisfy `DependencyOne`.
 
 This recursive resolution will continue as far as possible through the entire object graph of dependencies, until either:
 * MicroDi encounters a circular dependency (in which case it will [usually raise an exception indicating as much])
