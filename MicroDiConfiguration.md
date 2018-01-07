@@ -67,15 +67,15 @@ When this option is set to `true`, it becomes possible to resolve an object of o
 * `IDictionary<string,TServiceType>`
 * `IDictionary<TEnum,TServiceType>`
 
-In each case, this will resolve a dictionary whose values are all of the available instances of the given service type.  The keys are the names under which each instance was registered.  The second form uses an `enum` type instead of a string to name the instances.  Each enumeration constant must match (case insensitive) a string name for the registration.
+In each case, this will resolve a dictionary whose values are all of the available instances of the given service type.  The keys are [the names under which each instance was registered].  The second form uses an `enum` type instead of a string to name the instances.  Each enumeration constant must match (case insensitive) a string name for the registration.
 
 When this option is set to `false`, this functionality is not available.
 
-[the names under which each instance was registered]: RegisteringServices#name
+[the names under which each instance was registered]: RegisteringServices#registrationname
 
 Default: **false**
 
 ### UseCustomResolverFactory
-_This builder method does not correspond to a member of `ContainerOptions`._  This corresponds to the parameter `ICreatesResolvers resolverFactory` on the constructor of the `Container` type which.  When an instance is provided then the default resolver factory: `CSF.MicroDi.Resolution.ResolverFactory` will not be used to create the resolver used by the container.  Instead the custom factory instance (provided via this method) will be used instead.
+_This builder method does not correspond to a member of `ContainerOptions`._  This corresponds to the parameter `ICreatesResolvers resolverFactory` on the constructor of the `Container` type.  When an instance is provided then the default resolver factory: `CSF.MicroDi.Resolution.ResolverFactory` will not be used to create the resolver used by the container.  Instead the custom factory instance (provided via this method) will be used instead.
 
 Default: **null** (indicating that the default resolver factory should be used)
