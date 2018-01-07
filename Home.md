@@ -1,7 +1,21 @@
-```
-TODO: Write the documentation wiki!
-```
+MicroDi is a small and extensible [dependency injection container], also sometimes referred to as an inversion of control container. It aims to serve [a niche between 'large' DI containers and no DI at all].
 
-This is tracked as [issue #14] on this Github project.  Sufficient documentation wiki content must be written before this project is released as version 1.0.
+[dependency injection container]: https://en.wikipedia.org/wiki/Dependency_injection
+[a niche between 'large' DI containers and no DI at all]: WhoMightUseMicroDi
 
-[issue #14]: https://github.com/csf-dev/MicroDi/issues/14
+## Getting a MicroDi container
+The first step in making use of MicroDi is to get an `IContainer` instance.  From here you may register the services you wish to include in dependency injection and begin resolving services.
+
+The recommended way to do this is to use a container builder - available via the static method `Container.CreateBuilder()`.  At this point you may use this builder to [set MicroDi's configuration options].  These options influence how the container will function and may enable/disable a number of items of functionality.
+
+[set MicroDi's configuration options]: MicroDiConfiguration
+
+## Based on BoDi
+MicroDi began its life as a fork of another lightweight DI container, named [BoDi]. BoDi was originally created for the [SpecFlow] project.
+
+It is possible, via a ['compatibility' NuGet package], to use MicroDi as [a drop-in replacement for BoDi]. 
+
+[BoDi]: https://github.com/gasparnagy/BoDi
+[SpecFlow]: http://specflow.org/
+['compatibility' NuGet package]: https://www.nuget.org/packages/CSF.MicroDi.BoDiCompatibility
+[a drop-in replacement for BoDi]: BoDiReplacement
