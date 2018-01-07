@@ -55,7 +55,7 @@ Default: **null** (an unnamed registration)
 ### Cacheable
 This indicates whether or not instances created by this registration may be cached, corresponding to the `.Cacheable()` and `.NotCacheable()` methods on the builder.  Caching (in this context) means that subsequent resolutions using the same registration will return the same object instance and will not create a new object.  Set this to **false** if you wish a new object to be created every time for this registration.
 
-Please note that this functionality is also controlled via [a caching option on the container itself]; if that is set to **false** then no caching will occur regardless of this per-registration setting.
+Please note that this functionality is also controlled via [a caching option on the container itself]; if that is set to **false** then no caching will occur regardless of this per-registration setting.  Also, setting a registration as not-cacheable using the registration builder will also set [dispose with container](#disposewithcontainer) to false.
 
 [a caching option on the container itself]: MicroDiConfiguration#useinstancecache
 [Instance registrations]: AddingRegistrations#instanceregistrations
