@@ -10,8 +10,9 @@ MicroDi publishes a ['BoDi compatibility' NugGet package]. The package provides 
 Internally this `ObjectContainer` implementation is an [adapter class]. It's purpose is to:
 
 * Wrap a MicroDi container
+* Expose the exact same public API as the original `ObjectContainer` class
 * Set up the [MicroDi configuration] to match BoDi's behaviour
-* Redirect calls to its public API into the wrapped container
+* Redirect calls to its public methods into the wrapped container
 * Transform any exceptions caught, so that any expected exceptions raise BoDi's own `BoDi.ObjectContainerException`
 
 [adapter class]: https://en.wikipedia.org/wiki/Adapter_pattern
