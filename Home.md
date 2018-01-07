@@ -31,7 +31,7 @@ var myService = container.Resolve<IMyService>();
 
 Other overloads of `.Resolve` also allow you to resolve a specific [named instance] of a service.  Finally, you may also want to read about some [dependency injection best practices].
 
-[named instance]: AddingRegistrations#registrationname
+[named instance]: AddingRegistrations#registration-name
 [dependency injection best practices]: ResolutionBestPractice
 
 ## MicroDi is based on BoDi
