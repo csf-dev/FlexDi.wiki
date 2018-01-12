@@ -10,7 +10,8 @@ Where a call to a `Resolve` method specifies a name, that name is part of the re
     * If either of the above are not satisfied then an exception is raised
 2. The container gets a **registration** which [matches the resolution request]
     * If no matching registration can be found then resolution fails
-    * A failed resolution does not necessarily mean that an exception is raised (although it might be)
+    * A failed resolution at this stage does not necessarily mean that an exception is raised
+    * An exception may or may not be raised by a subsequent stage in [the complete resolution process]
 3. The container resolves any **parameters** which are required to fulfil the registration
     * For a [factory registration] the parameters which are resolved are those to the factory delegate
     * For a [type registration] the parameters are those for the constructor which the type registration selects
@@ -26,6 +27,7 @@ Where a call to a `Resolve` method specifies a name, that name is part of the re
 [matches the resolution request]: #matching-a-resolution-request-to-a-registration
 [type registration]: AddingRegistrations#type-registrations
 [factory registration]: AddingRegistrations#factory-registrations
+[the complete resolution process]: Resolution
 
 ## Matching a resolution request to a registration
 Choosing a registration which matches a given resolution request works as follows.  Multiple registrations may be considered for a single request and the "best" one is selected for actual use.
