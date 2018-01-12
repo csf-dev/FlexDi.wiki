@@ -64,8 +64,8 @@ A circular dependency may occur during a *recursive resolution* operation.  When
 
 Registrations are considered duplicates for the purpose of detecting circular dependencies if:
 * They are for the exact same **service type**
-* Either:
-  * The previously-used registration has the same name as the registration currently being resolved **or**
+* And either:
+  * The previously-used registration has the same name as the registration currently being resolved
   * The registration currently being resolved has no name
 
 [via a registration]: CoreResolution
