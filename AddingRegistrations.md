@@ -1,20 +1,29 @@
-Usually, you will want to register your components with the MicroDi container so that it knows how to instantiate your services when you resolve them.
+Typically, you will add registrations for your components into the MicroDi container before attempting to resolve them. The registration for a component specifies how it should be resolved. If [the applicable option] is enabled though, MicroDi is able to resolve some classes without needing registrations.
+
+[the applicable option]: MicroDiConfiguration#resolveunregisteredtypes
 
 ## Using the registration helper
-The recommended way to add registrations is via the registration helper, available via the container (or an object which implements `IReceivesRegistrations`).  This guides you through the process of registering each service.  This is performed like so, using methods upon the helper to build your registrations:
+The recommended way to add registrations is via the **registration helper**, which guides you through the process. This is available via the container or an object which implements `IReceivesRegistrations`. This example shows how you might register two [type registrations].
 
 ```csharp
 container.AddRegistrations(helper => {
-  // Use the helper to create each registration here
+    helper.RegisterType<MyService>()
+        .As<IMyService>();
+    helper.RegisterType<OtherService>()
+        .As<IOtherService>();
 });
 ```
 
+[type registrations]: #type-registrations
+
 ## Adding the registrations directly to the container
-As an alternative, you may create your registrations yourself from instances which implement `IServiceRegistration`.  There is an overload on the `IReceivesRegistrations` interface which simply accepts a collection of such registrations as a paremeter, and will attempt to add them all to the container.
+As an alternative to the registration helper, you may add a collection of `IServiceRegistration` directly to the container. An overload of the `AddRegistrations` method facilitates this, should you wish to construct your registrations by hand.
 
 ## Options common to all registrations
 ### Service type
-The service type is mandatory for all registrations.  This corresponds to the `.As<T>()` method on the registration builder, or in some registration methods it is simply a method parameter.  The service type indicates the type which invokes this registration when a resolution is performed.
+All registrations must have a service type; it indicates the `System.Type` which will be satisfied by the registration when resolution occurs. This corresponds to the `As<T>` method on the registration helper, or in some methods it is a mandatory parameter. If the `As<T>` method is not called for a registration then the service type is set to be the same as the type of the implementation type for the registration.
+
+Service types are often interfaces; the registration declares to the container that *"The registered implementation is registered for/as this interface"*. Thus when the interface is to be resolved, the registered implementation is used to fulfil it.  Consider the following example.
 
 ```csharp
 // Some types
@@ -29,15 +38,16 @@ container.AddRegistrations(helper => {
       .As<IMyService>();
 });
 
-// Resolution code
-// myService would be an instance of MyServiceImplementation
+// Resolution code.  Because of the type registration,
+// 'myService' would be resolved as an instance of
+// MyServiceImplementation
 var myService = container.Resolve<IMyService>();
 ```
 
-When using the builder, _the service type must be chosen first_, before any of the other options.  If you wish to register a component using its own type as the service type, then use the `.AsOwnType()` method upon the builder.
+When using the registration helper, _the service type must be configured before other options_.  If you wish to skip providing a service type (IE: register the implementation only as its own type), then use the `AsOwnType` method.
 
 ### Registration name
-This corresponds to the `.WithName(string name)` method on a registration builder (exposed via the registration helper).  By default registrations do not have a name but where they are named, it allows multiple registrations for the same [service type](AddingRegistrations#service-type) to coexist within the container.
+This corresponds to the `WithName` method on a registration builder (exposed via the registration helper).  By default registrations do not have a name.  By naming them, multiple registrations for the same [service type](AddingRegistrations#service-type) may coexist within a container.
 
 The `Resolve` method includes overloads which take a `string name` parameter.  Where a name is provided, if it matches a named registration then the named registration is used in favour of an unnamed registration.
 
@@ -65,7 +75,7 @@ Default: **true**
 Also note that this _cannot be set to false_ for **[Instance registrations]**.
 
 ### Dispose with container
-After a container creates an object instance, assuming that [the cache is enabled] and that the registration is [cacheable](RegisteringServices#cacheable), then that instance is eligible for automatic disposal when the container which created it is disposed.
+After a container creates an object instance, assuming that [the cache is enabled] and that the registration is [cacheable](AddingRegistrations#cacheable), then that instance is eligible for automatic disposal when the container which created it is disposed.
 
 If this setting is **true** then the object instance will be disposed once its associated container is disposed; if **false** then it will not be disposed, even if it were eligible.  Note that a registration may not have this set to true, if their cacheable setting is false.  This setting corresponds to the `.DisposeWithContainer()` and `.DoNotDisposeWithContainer()` methods on the registration builder.
 
@@ -80,10 +90,10 @@ The default value for this setting is dependant upon the registration type.  In 
 This section will concentrate on the first mechanism desctibed, using the **registration helper**.  The same options are of course available to every registration.
 
 ### Type registrations
-A type registration registers a non-abstract class to be instantiated by the container when it is resolved.  When resolution occurs, the container will select the constructor on that type which has _the most parameters_. Whether or not it considers non-public constructors or not is controlled by [a setting on the container itself](MicroDiConfiguration#usenonpublicconstructors).  If more than one eligible constructors are tied for the most parameters then an exception will be raised; use a [factory registration](AddingRegistrations#factory-registrations) to choose the appropriate constructor.
+A type registration registers a non-abstract class to be instantiated by the container when it is resolved.  When resolution occurs, the container will select the constructor on that type which has _the most parameters_. Whether or not it considers non-public constructors or not is controlled by [a setting on the container itself](MicroDiConfiguration#usenonpublicconstructors).  If more than one eligible constructors are tied for the most parameters then an exception will be raised; in this case use a [factory registration](AddingRegistrations#factory-registrations) to choose the appropriate constructor.
 
 ### Factory registrations
-A factory registration uses a **delegate** to resolve an instance of a type.  This may be a simple inline lambda function or a method.  Any parameters to that method will themselves be resolved.
+A factory registration uses a **delegate** to create a suitable instance which implements the desired service type.  This may be a simple inline lambda function or a method.  Any parameters to that method will themselves be resolved.
 
 You may use factory registrations in order to perform 'dynamic' resolution of components.  Consider the following example, which requires the [self-register a resolver](MicroDiConfiguration#selfregisteraresolver) container option to be enabled:
 
@@ -115,4 +125,4 @@ IFulfilsOrders GetOrderingService(IResolvesServices resolver)
 Via this example, any time the container is used to resolve an instance of `IFulfilsOrders`, it will provide an instance of either the weekend or weekday service, depending upon the current day.
 
 ### Instance registrations
-An instance registration provides an existing object instance (created by whatever means appropriate) to the container. This object instance is returned as the result of resolution.
+An instance registration provides an existing object instance (created by whatever means appropriate) to the container. This same object instance is returned as the result of resolution.

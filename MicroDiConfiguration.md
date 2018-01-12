@@ -42,7 +42,7 @@ This may be further overridden by the [`Cacheable` setting] within individual re
 
 Default: **true**
 
-[`Cacheable` setting]: RegisteringServices#cacheable
+[`Cacheable` setting]: AddingRegistrations#cacheable
 
 ### SelfRegisterAResolver
 When this option is set to `true`, the container will automatically create an instance registration for the service `CSF.MicroDi.IResolvesServices`, using an object which resolves from that same container.  When the option is set to `false` then no such registration will be created.
@@ -71,7 +71,7 @@ In each case, this will resolve a dictionary whose values are all of the availab
 
 When this option is set to `false`, this functionality is not available.
 
-[the names under which each instance was registered]: RegisteringServices#registrationname
+[the names under which each instance was registered]: AddingRegistrations#registration-name
 
 Default: **false**
 

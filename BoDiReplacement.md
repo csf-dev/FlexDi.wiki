@@ -19,7 +19,7 @@ Internally this `ObjectContainer` implementation is an [adapter class]. It's pur
 ['BoDi compatibility' NugGet package]: https://www.nuget.org/packages/CSF.MicroDi.BoDiCompatibility
 [MicroDi configuration]: MicroDiConfiguration
 
-## Known differences & limitations
+## Differences to BoDi & limitations
 There are a few known differences/limitations when using MicroDi's BoDi compatibility assembly. In short, if you are using BoDi as a DLL with .NET framework then you need not be concerned - _you will not encounter any breaking differences._
 
 ### BoDi compatibility only available in DLL form
