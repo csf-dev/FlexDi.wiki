@@ -26,7 +26,7 @@ The next thing you will typically want to do with your container is to add regis
 
 ```csharp
 container.AddRegistrations(helper => {
-  // Use the helper to create each registration here
+    // Use the helper to create each registration here
 });
 ```
 

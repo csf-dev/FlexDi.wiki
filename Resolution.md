@@ -37,21 +37,27 @@ Consider this example, which might be the best way to see how 'injecting' the re
 // A class
 public class GreetingService
 {
-  readonly string name;
-  
-  public string Greet() => $"Hello {name}!";
-  
-  public GreetingService(string registeredName)
-  {
-    name = registeredName;
-  }
+    readonly string name;
+    
+    public string Greet() => $"Hello {name}!";
+    
+    public GreetingService(string registeredName)
+    {
+        name = registeredName;
+    }
 }
 
-// Assuming the above class is registered (in a registration with no name)
-var greeter = container.Resolve<GreetingService>("Jane");
-greeter.Greet();
+// Registration
+container.AddRegistrations(helper => {
+    helper.RegisterType<GreetingService>();
+});
 
+// Resolution
+var greeter = container.Resolve<GreetingService>("Jane");
+
+// Trying it out
 // The result will be "Hello Jane!"
+greeter.Greet();
 ```
 
 ## Circular dependencies

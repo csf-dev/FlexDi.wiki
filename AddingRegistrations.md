@@ -34,8 +34,8 @@ public class MyServiceImplementation : IMyService
 
 // Registration code
 container.AddRegistrations(helper => {
-  helper.RegisterType<MyServiceImplementation>()
-      .As<IMyService>();
+    helper.RegisterType<MyServiceImplementation>()
+        .As<IMyService>();
 });
 
 // Resolution code.  Because of the type registration,
@@ -96,25 +96,25 @@ You may use factory registrations in order to perform 'dynamic' resolution of co
 ```csharp
 // Registrations
 container.AddRegistrations(helper => {
-  helper.RegisterType<WorkingDayProvider>()
-      .As<IGetsCurrentWorkingDay>();
-  helper.RegisterType<WeekdayOrderingService>()
-      .AsOwnType();
-  helper.RegisterType<WeekendOrderingService>()
-      .AsOwnType();
-  helper.RegisterFactory(GetOrderingService)
-      .AsOwnType()
-      .NotCacheable();
+    helper.RegisterType<WorkingDayProvider>()
+        .As<IGetsCurrentWorkingDay>();
+    helper.RegisterType<WeekdayOrderingService>()
+        .AsOwnType();
+    helper.RegisterType<WeekendOrderingService>()
+        .AsOwnType();
+    helper.RegisterFactory(GetOrderingService)
+        .AsOwnType()
+        .NotCacheable();
 });
 
 // Factory method
 IFulfilsOrders GetOrderingService(IResolvesServices resolver)
 {
-  var workingDayProvider = resolver.Resolve<IGetsCurrentWorkingDay>();
-  var isWeekend = workingDayProvider.GetToday().IsWeekend;
-  
-  if(isWeekend) return resolver.Resolve<WeekendOrderingService>();
-  return resolver.Resolve<WeekdayOrderingService>();
+    var workingDayProvider = resolver.Resolve<IGetsCurrentWorkingDay>();
+    var isWeekend = workingDayProvider.GetToday().IsWeekend;
+    
+    if(isWeekend) return resolver.Resolve<WeekendOrderingService>();
+    return resolver.Resolve<WeekdayOrderingService>();
 }
 ```
 
