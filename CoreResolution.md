@@ -33,7 +33,7 @@ Choosing a registration which matches a given resolution request works as follow
 1. A collection of registrations to consider is built from the registrations available in the current container
     * If a registration exists for the exact same service type and name as the resolution request then this is considered for use
     * Any other registrations which are for determinate implementation types and for which their implementation type implements the requested service type (and which are registered under a matching name to the request) are also considered
-2. If any of the registrations to be considered are [instance registrations] then these are chosen in favour of other kinds of registrations, otherwise the first registration found is chosen (preferring an exact match)
+2. If any of the registrations to be considered are [instance registrations] then these are chosen in favour of other kinds of registrations, otherwise the first registration found is chosen (preferring an exact match on the service type)
 3. If no registrations are found and the resolution request included a **name** then this same process is attempted a second time, but with the name omitted.
     * Thus an unnamed registration may be used to satisfy a request for a named service
     * A named registration will never be used to satisfy a request which does not match its name
