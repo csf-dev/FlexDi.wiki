@@ -30,7 +30,7 @@ Where a call to a `Resolve` method specifies a name, that name is part of the re
 ## Matching a resolution request to a registration
 Choosing a registration which matches a given resolution request works as follows.  Multiple registrations may be considered for a single request and the "best" one is selected for actual use.
 
-1. A collection of registerations to consider is built
+1. A collection of registrations to consider is built
     * If a registration exists for the exact same service type and name as the resolution request then this is considered for use
     * Any other registrations which are for determinate implementation types and for which their implementation type implements the requested service type (and which are registered under a matching name to the request) are also considered
 2. If any of the registrations to be considered are [instance registrations] then these are chosen in favour of other kinds of registrations, otherwise the first registration found is chosen (preferring an exact match)
