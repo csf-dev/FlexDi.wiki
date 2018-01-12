@@ -8,17 +8,17 @@ Throughout this page, a "resolution request" can mean either a direct call to `I
 ## The full resolution process
 The options mentioned here are described on the [configuration page](MicroDiConfiguration).  In each case in this list, if the criteria are not met (such as the option is not enabled, or the resolution request is not for the appropriate service type) then control falls through to the next step.
 
-1. If the SelfRegisterAResolver option is enabled and the requested type is `IResolvesServices` then an object is resolved which may itself be used to resolve further services.
-2. If the SupportResolvingNamedInstanceDictionaries option is enabled and the requested type is `IDictionary<TKey,TValue>` then a named instance dictionary is resolved for the given `TValue` service type.
+1. If the **SelfRegisterAResolver** option is enabled and the requested type is `IResolvesServices` then an object is resolved which may itself be used to resolve further services.
+2. If the **SupportResolvingNamedInstanceDictionaries** option is enabled and the requested type is `IDictionary<TKey,TValue>` then a named instance dictionary is resolved for the given `TValue` service type.
 3. If the requested type is `string` and the request name is `"registeredName"` then the resolver will resolve the *name* under which the previous resolution was performed. See the section on [injecting the registered name], below.
-4. If the SupportResolvingLazyInstances option is enabled and the requested type is `Lazy<T>` then a lazily-resolved instance will be returned as the result of resolution.  When the value is created from the lazy instance the resolution of `T` will be completed, as if it were a regular request to resolve an instance of that type using the same name as the request for the lazy instance.
-5. Unless the ThrowOnCircularDependencies option is disabled (we suggest that it is not), the resolution request will be checked for [circular dependencies].
-6. If the UseInstanceCache option is enabled and the result of the registration to be resolved has been cached, then that same object instance is returned from a cache associated with the container.  In this case, further resolution ceases.
+4. If the **SupportResolvingLazyInstances** option is enabled and the requested type is `Lazy<T>` then a lazily-resolved instance will be returned as the result of resolution.  When the value is created from the lazy instance the resolution of `T` will be completed, as if it were a regular request to resolve an instance of that type using the same name as the request for the lazy instance.
+5. Unless the **ThrowOnCircularDependencies** option is disabled (we suggest that it is not), the resolution request will be checked for [circular dependencies].
+6. If the **UseInstanceCache** option is enabled and the result of the registration to be resolved has been cached, then that same object instance is returned from a cache associated with the container.  In this case, further resolution ceases.
 7. The [core resolution process] is triggered, if the operation has gotten this far.
-  * If core resolution is a success and the UseInstanceCache option is enabled, then the resolved object instance is added to the cache.
+  * If core resolution is a success and the **UseInstanceCache** option is enabled, then the resolved object instance is added to the cache.
 8. If the container has [a parent container] then if resolution has not yet succeeded this resolution process is begun again with step 1, from the parent container.  This occurs recursively until either resolution succeeds or there are no more parent containers
-9. If the ResolveUnregisteredTypes option is enabled, the current container is the most deeply-nested container in the resolution operation (IE: has no children) and the requested service type is a non-abstract class then an attempt will be made to resolve an instance of that class without using a registration.
-  * If this registration-less resolution is a success and the UseInstanceCache option is enabled, then the resolved object instance is added to the cache.
+9. If the **ResolveUnregisteredTypes** option is enabled, the current container is the most deeply-nested container in the resolution operation (IE: has no children) and the requested service type is a non-abstract class then an attempt will be made to resolve an instance of that class without using a registration.
+  * If this registration-less resolution is a success and the **UseInstanceCache** option is enabled, then the resolved object instance is added to the cache.
 10. If the operation has still not succeeded to resolve an object then resolution has failed:
   * If the current resolution operation is the resolution of a paremeter, part of a recursive resolution operation then an exception is raised.
   * If the current resolution operation is being performed directly from a `IResolvesServices.TryResolve` method call then it will return false.
