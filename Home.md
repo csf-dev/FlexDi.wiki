@@ -34,7 +34,7 @@ container.AddRegistrations(helper => {
 [the registrations wiki page]: AddingRegistrations
 
 ## Resolving components
-Resolving services from the container is as simple as using an overload of the `Resolve` method. This is present on both the container and the interface `IResolvesServices`.
+[Resolving services from the container] is as simple as using an overload of the `Resolve` method. This is present on both the container and the interface `IResolvesServices`.
 
 ```csharp
 var myService = container.Resolve<IMyService>();
@@ -44,6 +44,7 @@ Other overloads of `Resolve` also allow you to get a specific [named instance] o
 
 [named instance]: AddingRegistrations#registration-name
 [dependency injection best practices]: ResolutionBestPractice
+[Resolving services from the container]: Resolution
 
 ## MicroDi is based on BoDi
 MicroDi began its life as a fork of another lightweight DI container, named [BoDi]. BoDi was originally created for the [SpecFlow] project.

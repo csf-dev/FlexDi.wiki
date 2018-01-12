@@ -49,16 +49,10 @@ When using the registration helper, _the service type must be configured before 
 ### Registration name
 This corresponds to the `WithName` method on a registration builder (exposed via the registration helper).  By default registrations do not have a name.  By naming them, multiple registrations for the same [service type](AddingRegistrations#service-type) may coexist within a container.
 
-The `Resolve` method includes overloads which take a `string name` parameter.  Where a name is provided, if it matches a named registration then the named registration is used in favour of an unnamed registration.
-
-If a name is provided to the `Resolve` method and it does not match any named registrations, then:
-
-1. The resolver will use an unnamed registration as a fallback
-2. If there is no unnamed registration then:
-    * The resolver will attempt to resolve an unregistered service, if the type to be resolved qualifies and [the corresponding option] is enabled
-    * Or it will raise an exception indicating that the type is not registered
+[When resolution occurs], it will favour a registration with a matching name over one with no name.
 
 [the corresponding option]: MicroDiConfiguration#resolveunregisteredtypes
+[When resolution occurs]: CoreResolution
 
 Default: **null** (an unnamed registration)
 
@@ -90,7 +84,9 @@ The default value for this setting is dependant upon the registration type.  In 
 This section will concentrate on the first mechanism desctibed, using the **registration helper**.  The same options are of course available to every registration.
 
 ### Type registrations
-A type registration registers a non-abstract class to be instantiated by the container when it is resolved.  When resolution occurs, the container will select the constructor on that type which has _the most parameters_. Whether or not it considers non-public constructors or not is controlled by [a setting on the container itself](MicroDiConfiguration#usenonpublicconstructors).  If more than one eligible constructors are tied for the most parameters then an exception will be raised; in this case use a [factory registration](AddingRegistrations#factory-registrations) to choose the appropriate constructor.
+A type registration registers a non-abstract class to be instantiated by the container when it is resolved.
+
+When resolution occurs, the container will select the constructor on that type which has _the most parameters_. Whether or not it considers non-public constructors or not is controlled by [a setting on the container itself](MicroDiConfiguration#usenonpublicconstructors).  If more than one eligible constructors are tied for the most parameters then an exception will be raised; in this case use a [factory registration](AddingRegistrations#factory-registrations) to choose the appropriate constructor.
 
 ### Factory registrations
 A factory registration uses a **delegate** to create a suitable instance which implements the desired service type.  This may be a simple inline lambda function or a method.  Any parameters to that method will themselves be resolved.
