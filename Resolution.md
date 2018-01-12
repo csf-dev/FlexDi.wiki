@@ -51,7 +51,7 @@ public class GreetingService
 var greeter = container.Resolve<GreetingService>("Jane");
 greeter.Greet();
 
-// The result will be "Hello Bob!"
+// The result will be "Hello Jane!"
 ```
 
 ## Circular dependencies
