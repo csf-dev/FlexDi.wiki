@@ -55,7 +55,6 @@ container.AddRegistrations(helper => {
 // Resolution
 var greeter = container.Resolve<GreetingService>("Jane");
 
-// Trying it out
 // The result will be "Hello Jane!"
 greeter.Greet();
 ```
