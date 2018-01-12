@@ -4,9 +4,9 @@ MicroDi is a small and extensible [dependency injection container], also sometim
 [a niche between 'large' DI containers and no DI at all]: WhoMightUseMicroDi
 
 The three steps which most consumers of MicroDi will go through are:
-* Configure and then create the container
-* Add registrations to the container
-* Resolve a component from the container
+1. Configure and then create the container
+2. Add registrations to the container
+3. Resolve a component from the container
 
 ## Creating the container
 The recommended way to create the container is via a builder.
