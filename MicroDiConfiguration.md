@@ -75,6 +75,34 @@ When this option is set to `false`, this functionality is not available.
 
 Default: **false**
 
+### SupportResolvingLazyInstances
+This enables resolution of `Lazy<T>` instances.  This works as illustrated in the following example.
+
+```csharp
+// Presume that IMyService is registered in some manner
+var lazyService = container.Resolve<Lazy<IMyService>>();
+
+// The resolution has not yet created the object which
+// satisfies IMyService
+
+var serviceImplementation = lazyService.Value;
+
+// Now that the value has been accessed, the resolution
+// completes and resolves IMyService as if it had been
+// directly resolved at that point.
+```
+
+Lazy resolution is useful where you might need access to a service (which might have a costly/resource-intensive resolution), but you do not wish to place a dependency upon the MicroDi container into your code (in order to resolve it dynamically on-demand).
+
+Default: **true**
+
+### MakeAllResolutionOptional
+When this option is enabled, [resolution] will never fail because the requested service type has not been registered (even if it is an interface).  Instead, all failed resolutions will be resolved with `null`, but considered to have succeeded.
+
+Default: **false**
+
+[Resolution]: Resolution
+
 ### UseCustomResolverFactory
 _This builder method does not correspond to a member of `ContainerOptions`._  This corresponds to the parameter `ICreatesResolvers resolverFactory` on the constructor of the `Container` type.  When an instance is provided then the default resolver factory: `CSF.MicroDi.Resolution.ResolverFactory` will not be used to create the resolver used by the container.  Instead the custom factory instance (provided via this method) will be used instead.
 

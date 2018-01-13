@@ -20,7 +20,8 @@ The options mentioned here are described on the [configuration page](MicroDiConf
 9. If the **ResolveUnregisteredTypes** option is enabled, the current container is the most deeply-nested container in the resolution operation (IE: has no children) and the requested service type is a non-abstract class then an attempt will be made to resolve an instance of that class without using a registration.
     * This operates exactly as if the current container had a *type registration* for that type (except no registration is needed).
     * If this registration-less resolution is a success and the **UseInstanceCache** option is enabled, then the resolved object instance is added to the cache.
-10. If the operation has still not succeeded to resolve an object then resolution has failed:
+10. If the option **MakeAllResolutionOptional** is enabled, then the resolution is simply converted to a successful result.   The result of the resolution is the default for the service type being resolved; typically `null`.  Thus, where this option is enabled, resolution will always be successful unless an exception occurs.
+11. If the operation has still not succeeded to resolve an object then resolution has failed:
     * If the current resolution operation is part of a recursive resolution operation, resolving a parameter of a factory delegate or a type constructor then an exception is raised.
     * If the current resolution operation is being performed directly from a `IResolvesServices.TryResolve` method call then it will return false.
     * If the current resolution operation is being performed directly from a `IResolvesServices.Resolve` method call then it will raise an exception.
