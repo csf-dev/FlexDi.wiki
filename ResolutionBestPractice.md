@@ -39,16 +39,16 @@ container.AddRegistrations(helper => {
 var myTopLevel = container.Resolve<ITopLevelService>();
 ```
 
-In this example the class `MyTopLevelService` declares dependency upon `IDependencyOne` and `IDependencyTwo` by including them as parameters in its constructor.  MicroDi will detect this and resolve instances of those dependencies in order to fulfil the resolution of the top-level service.  When resolving `IDependencyOne`, it will use the class `DependencyOne`, which itself declares a dependency upon `INestedDependency`.  This nested dependency will also be resolved automatically in order to satisfy `DependencyOne`.
+In this example the class `MyTopLevelService` declares dependency upon `IDependencyOne` and `IDependencyTwo` by including them as parameters in its constructor.  FlexDi will detect this and resolve instances of those dependencies in order to fulfil the resolution of the top-level service.  When resolving `IDependencyOne`, it will use the class `DependencyOne`, which itself declares a dependency upon `INestedDependency`.  This nested dependency will also be resolved automatically in order to satisfy `DependencyOne`.
 
 This recursive resolution will continue as far as possible through the entire object graph of dependencies, until either:
-* MicroDi encounters a circular dependency (in which case it will [usually raise an exception indicating as much])
-* MicroDi encounters a dependent service which it cannot resolve, for example a dependency upon an interface which is not registered
-  * Note that MicroDi can resolve unregistered classes, if [the appropriate option is enabled]
+* FlexDi encounters a circular dependency (in which case it will [usually raise an exception indicating as much])
+* FlexDi encounters a dependent service which it cannot resolve, for example a dependency upon an interface which is not registered
+  * Note that FlexDi can resolve unregistered classes, if [the appropriate option is enabled]
 * The entire object graph of dependencies is fulfilled, and resolution is successful
 
-[usually raise an exception indicating as much]: MicroDiConfiguration#throwoncirculardependencies
-[the appropriate option is enabled]: MicroDiConfiguration#resolveunregisteredtypes
+[usually raise an exception indicating as much]: FlexDiConfiguration#throwoncirculardependencies
+[the appropriate option is enabled]: FlexDiConfiguration#resolveunregisteredtypes
 
 ## What not to do
 Avoid resolving each individual service from the container and then stitching them together 'by hand'.  Also, avoid including `IContainer` or `IResolvesServices` as constructor parameters to your services (then using those to resolve other services).  These two practices lead you towards the direction of using the [service locator anti-pattern].

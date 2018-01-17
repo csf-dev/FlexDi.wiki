@@ -1,11 +1,11 @@
-MicroDi is highly configurable, many of its features may be enabled or disabled when the `IContainer` instance is created.  The recommended way to create a container is via a container builder.
+FlexDi is highly configurable, many of its features may be enabled or disabled when the `IContainer` instance is created.  The recommended way to create a container is via a container builder.
 
 ## Creating a container
 ### Using a container builder
 You would use a container builder like so.
 
 ```csharp
-using CSF.MicroDi;
+using CSF.FlexDi;
 
 var container = Container.CreateBuilder()
     // Choose your options here
@@ -45,12 +45,12 @@ Default: **true**
 [`Cacheable` setting]: AddingRegistrations#cacheable
 
 ### SelfRegisterAResolver
-When this option is set to `true`, the container will automatically create an instance registration for the service `CSF.MicroDi.IResolvesServices`, using an object which resolves from that same container.  When the option is set to `false` then no such registration will be created.
+When this option is set to `true`, the container will automatically create an instance registration for the service `CSF.FlexDi.IResolvesServices`, using an object which resolves from that same container.  When the option is set to `false` then no such registration will be created.
 
 Default: **true**
 
 ### SelfRegisterTheRegistry
-When this option is set to `true`, the container will automatically create an instance registration for the service `CSF.MicroDi.IReceivesRegistrations`, using an object which resolves from that same container.  When the option is set to `false` then no such registration will be created.
+When this option is set to `true`, the container will automatically create an instance registration for the service `CSF.FlexDi.IReceivesRegistrations`, using an object which resolves from that same container.  When the option is set to `false` then no such registration will be created.
 
 Default: **false**
 
@@ -92,7 +92,7 @@ var serviceImplementation = lazyService.Value;
 // directly resolved at that point.
 ```
 
-Lazy resolution is useful where you might need access to a service (which might have a costly/resource-intensive resolution), but you do not wish to place a dependency upon the MicroDi container into your code (in order to resolve it dynamically on-demand).
+Lazy resolution is useful where you might need access to a service (which might have a costly/resource-intensive resolution), but you do not wish to place a dependency upon the FlexDi container into your code (in order to resolve it dynamically on-demand).
 
 Default: **true**
 
@@ -104,6 +104,6 @@ Default: **false**
 [Resolution]: Resolution
 
 ### UseCustomResolverFactory
-_This builder method does not correspond to a member of `ContainerOptions`._  This corresponds to the parameter `ICreatesResolvers resolverFactory` on the constructor of the `Container` type.  When an instance is provided then the default resolver factory: `CSF.MicroDi.Resolution.ResolverFactory` will not be used to create the resolver used by the container.  Instead the custom factory instance (provided via this method) will be used instead.
+_This builder method does not correspond to a member of `ContainerOptions`._  This corresponds to the parameter `ICreatesResolvers resolverFactory` on the constructor of the `Container` type.  When an instance is provided then the default resolver factory: `CSF.FlexDi.Resolution.ResolverFactory` will not be used to create the resolver used by the container.  Instead the custom factory instance (provided via this method) will be used instead.
 
 Default: **null** (indicating that the default resolver factory should be used)

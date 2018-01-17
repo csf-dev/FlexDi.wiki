@@ -1,12 +1,12 @@
-The way in which MicroDi resolves services is typically quite simple, but the actual results depend very much upon [the way in which the container is configured].  The absolute simplest possible configuration (with every option disabled) uses the [core resolution] process; enabled options extend that process.
+The way in which FlexDi resolves services is typically quite simple, but the actual results depend very much upon [the way in which the container is configured].  The absolute simplest possible configuration (with every option disabled) uses the [core resolution] process; enabled options extend that process.
 
 Throughout this page, a "resolution request" can mean either a direct call to `IResolvesServices.Resolve` (or related method) or it might mean the recursive resolution of a parameter (described in the core resolution process).  The parameters to a resolution request are a **service type** and a **name**.
 
-[the way in which the container is configured]: MicroDiConfiguration
+[the way in which the container is configured]: FlexDiConfiguration
 [core resolution]: CoreResolution
 
 ## The full resolution process
-The options mentioned here are described on the [configuration page](MicroDiConfiguration).  In each case in this list, if the criteria are not met (such as the option is not enabled, or the resolution request is not for the appropriate service type) then control falls through to the next step.
+The options mentioned here are described on the [configuration page](FlexDiConfiguration).  In each case in this list, if the criteria are not met (such as the option is not enabled, or the resolution request is not for the appropriate service type) then control falls through to the next step.
 
 1. If the **SelfRegisterAResolver** option is enabled and the requested type is `IResolvesServices` then an object is returned which may itself be used to resolve further services.
 2. If the **SupportResolvingNamedInstanceDictionaries** option is enabled and the requested type is `IDictionary<TKey,TValue>` then a named instance dictionary is created and returned for the given `TValue` service type.  A named instance dictionary contains resolved instances all of the available registered types which could satisfy the requested service type (`TValue`), indexed by their registered name (`TKey`).
@@ -76,4 +76,4 @@ It is possible to nest `IContainer` instances, via the method `CreateChildContai
 
 [When caching is used], each container has its own cache and services are cached within the same container in which they were registered.  When a container is disposed, only services registered and cached within the disposed container are disposed along with it.  Services registered in and cached in a parent container are kept 'alive' until their associated container is disposed.
 
-[When caching is used]: MicroDiConfiguration#useinstancecache
+[When caching is used]: FlexDiConfiguration#useinstancecache
