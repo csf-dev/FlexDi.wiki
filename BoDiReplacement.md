@@ -1,4 +1,4 @@
-FlexDi publishes a ['BoDi compatibility' NugGet package]. The package provides a `BoDi.dll` assembly, including the following types which you would expect to find in the original BoDi assembly. These types expose the same public API as their counterparts in the original BoDi, allowing it to be used as a **drop-in replacement**.
+FlexDi publishes a ['BoDi compatibility' NugGet package]. The package provides a `BoDi.dll` assembly, including the following types which you would expect to find in the original BoDi assembly. These types expose the same public API as their counterparts in the original BoDi, allowing it to be used as a **drop-in replacement**.  You may wish to read the list of [FlexDi versions, matched with the supported BoDi versions].
 
 * `BoDi.ObjectContainerException`
 * `BoDi.IObjectContainer`
@@ -18,6 +18,7 @@ Internally this `ObjectContainer` implementation is an [adapter class]. It's pur
 [adapter class]: https://en.wikipedia.org/wiki/Adapter_pattern
 ['BoDi compatibility' NugGet package]: https://www.nuget.org/packages/CSF.FlexDi.BoDiCompatibility
 [FlexDi configuration]: FlexDiConfiguration
+[FlexDi versions, matched with the supported BoDi versions]: BoDiVersionSupport
 
 ## Differences to BoDi & limitations
 There are a few known differences/limitations when using FlexDi's BoDi compatibility assembly. In short, if you are using BoDi as a DLL with .NET framework then you need not be concerned - _you will not encounter any breaking differences._
