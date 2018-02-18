@@ -13,4 +13,4 @@ Each FlexDi version supports a specific version of BoDi.  The table below indica
 [FlexDi v1.0.0]: https://www.nuget.org/packages/CSF.FlexDi/1.0.0
 
 ## Notes
-* BoDi **v1.3.0** (at the time of writing) is *not tagged in its github repository*.  It is presumed that the code released on NuGet as version 1.3.0 corresponds to [commit 599d7f](https://github.com/gasparnagy/BoDi/commit/599d7fef80b5049e9009360520b821223bca3887).  This presumption is based upon the author date of the commit versus the publish date of the NuGet package.
+\* BoDi **v1.3.0** (at the time of writing) is *not tagged in its github repository*.  It is presumed that the code released on NuGet as version 1.3.0 corresponds to [commit 599d7f](https://github.com/gasparnagy/BoDi/commit/599d7fef80b5049e9009360520b821223bca3887). This presumption is based upon the author date of the commit versus the publish date of the NuGet package.
