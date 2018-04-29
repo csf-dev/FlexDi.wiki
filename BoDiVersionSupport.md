@@ -10,4 +10,4 @@ Each FlexDi version supports a specific version of BoDi.  The table below indica
 [BoDi v1.2.0]: https://www.nuget.org/packages/BoDi/1.2.0
 [BoDi v1.3.0]: https://www.nuget.org/packages/BoDi/1.3.0
 
-[FlexDi v1.0.2]: https://www.nuget.org/packages/CSF.FlexDi/1.0.2
+[FlexDi v1.0.2]: https://www.nuget.org/packages/CSF.FlexDi.BoDiCompatibility/1.0.2
